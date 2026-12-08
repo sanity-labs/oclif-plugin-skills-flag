@@ -1,6 +1,6 @@
 {
   "name": "@sanity-labs/oclif-plugin-skills-flag",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Expose per-command Markdown to coding agents through an oclif flag",
   "author": "Sanity",
   "license": "MIT",
@@ -30,12 +30,12 @@
     "node": ">=22"
   },
   "peerDependencies": {
-    "@oclif/core": "^5.0.0"
+    "@oclif/core": "^4.0.0 || ^5.0.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.15",
-    "@oclif/core": "^5.1.8",
-    "@types/node": "^22.20.3",
+    "@biomejs/biome": "2.6.10",
+    "@oclif/core": "^5.1.17",
+    "@types/node": "^22",
     "typescript": "^7.0.2"
   },
   "oclif": {
