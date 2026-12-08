@@ -33,9 +33,9 @@
     "@oclif/core": "^4.0.0 || ^5.0.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.15",
-    "@oclif/core": "^5.1.8",
-    "@types/node": "^22.20.3",
+    "@biomejs/biome": "2.6.10",
+    "@oclif/core": "^5.1.17",
+    "@types/node": "^22",
     "typescript": "^7.0.2"
   },
   "oclif": {
