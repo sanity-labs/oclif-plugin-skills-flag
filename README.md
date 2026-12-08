@@ -146,12 +146,8 @@ Biome formatting and safe lint fixes.
 
 ## Releasing
 
-Publishing to npm runs from `.github/workflows/release.yml`, triggered by a published GitHub release. Merging to `main` does not publish.
+[release-please](https://github.com/googleapis/release-please) runs from `.github/workflows/release.yml` on every push to `main`. It keeps a release PR open with the next version and `CHANGELOG.md`, based on Conventional Commit titles: `fix:` cuts a patch, `feat:` cuts a minor, and a breaking change cuts a minor while the version is below 1.0. `chore:` and `docs:` cut no release.
 
-1. Bump the version with `npm version <patch|minor|major> --no-git-tag-version` and commit it.
-2. Merge that commit to `main`.
-3. Create the release from `main`: `gh release create v<version> --target main --generate-notes`.
-
-The workflow refuses to publish unless the tag equals `v` plus the `package.json` version and the tagged commit is an ancestor of `main`. Tag after merging, not before: a squash or rebase merge rewrites the commit, and a tag on the pre-merge SHA fails the ancestry check.
+Merge the release PR to publish. The workflow then tags the release, creates the GitHub release, and runs `npm publish`. Do not bump the version in feature PRs.
 
 The job authenticates through npm trusted publishing (OIDC) rather than a token, so renaming the workflow file or the `npm-publish` environment requires updating the trusted publisher settings on npmjs.com.
